@@ -253,6 +253,8 @@ const normalizeStringList = (value, fallback = []) => {
   return normalized.length ? normalized : fallback
 }
 
+const ITRATI_PUBLIC_EMAIL = 'itratibykannaujattars@gmail.com'
+
 const normalizeBoolean = (value, fallback = false) => {
   if (value === undefined || value === null) return fallback
   return value === true
@@ -268,8 +270,8 @@ export const mergeContactProfile = (value) => {
   const raw = value && typeof value === 'object' ? value : {}
 
   return {
-    emails: normalizeStringList(raw.emails, fallback.emails),
-    phones: normalizeStringList(raw.phones, fallback.phones),
+    emails: [ITRATI_PUBLIC_EMAIL],
+    phones: [],
     offices: {
       kannauj: {
         label: trimString(raw.offices?.kannauj?.label) || fallback.offices.kannauj.label,

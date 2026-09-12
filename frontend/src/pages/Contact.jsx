@@ -38,8 +38,6 @@ const contactPreferenceOptions = [
   },
 ]
 
-const getCleanPhone = (phone) => String(phone || '').replace(/\s+/g, '')
-
 function Contact() {
   const location = useLocation()
   const [user, setUser] = useState(auth.getUser())
@@ -324,23 +322,20 @@ function Contact() {
           <div className="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-lg shadow-black/10">
             <div className="flex items-start gap-3">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold/15 text-emberDark">
-                <FiPhone size={18} />
+                <FiMail size={18} />
               </span>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-ink">Call before ordering</p>
+                <p className="text-sm font-semibold text-ink">Email before ordering</p>
                 <p className="mt-2 text-sm leading-6 text-muted">
-                  Talk directly for product selection, bulk pricing, or visit timing.
+                  Write to us for product selection, bulk pricing, or visit timing.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {contactProfile.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${getCleanPhone(phone)}`}
-                      className="ka-btn-primary px-4 py-2 text-xs"
-                    >
-                      Call {phone}
-                    </a>
-                  ))}
+                  <a
+                    href={`mailto:${contactProfile.emails[0]}`}
+                    className="ka-btn-primary px-4 py-2 text-xs"
+                  >
+                    Email us
+                  </a>
                 </div>
               </div>
             </div>
@@ -529,19 +524,6 @@ function Contact() {
               <div>
                 <p className="text-sm font-semibold text-ink">{contactProfile.offices.mumbai.label}</p>
                 <p className="text-sm text-muted">{contactProfile.offices.mumbai.address}</p>
-              </div>
-            </div>
-            <div className="flex items-start gap-3">
-              <FiPhone className="mt-1 text-ember" size={20} />
-              <div>
-                <p className="text-sm font-semibold text-ink">Phone</p>
-                <div className="mt-1 space-y-1">
-                  {contactProfile.phones.map((phone) => (
-                    <a key={phone} href={`tel:${phone.replace(/\s+/g, '')}`} className="block text-sm text-muted hover:text-ink">
-                      {phone}
-                    </a>
-                  ))}
-                </div>
               </div>
             </div>
           </div>

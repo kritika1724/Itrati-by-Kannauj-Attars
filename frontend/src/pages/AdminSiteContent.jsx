@@ -313,7 +313,7 @@ function AdminSiteContent() {
                   rows="4"
                   value={contactProfileDraft.emailsText}
                   onChange={(e) => setContactProfileDraft((prev) => ({ ...prev, emailsText: e.target.value }))}
-                  placeholder="kannaujattars@yahoo.com"
+                  placeholder="itratibykannaujattars@gmail.com"
                   className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20"
                 />
                 <p className="mt-2 text-xs text-muted">One email per line, or use commas.</p>
@@ -324,7 +324,7 @@ function AdminSiteContent() {
                   rows="4"
                   value={contactProfileDraft.phonesText}
                   onChange={(e) => setContactProfileDraft((prev) => ({ ...prev, phonesText: e.target.value }))}
-                  placeholder="+91-9415124521"
+                  placeholder="No public phone numbers"
                   className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-ember focus:outline-none focus:ring-2 focus:ring-ember/20"
                 />
                 <p className="mt-2 text-xs text-muted">One number per line, or use commas.</p>

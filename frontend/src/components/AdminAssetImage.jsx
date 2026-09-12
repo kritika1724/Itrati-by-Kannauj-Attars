@@ -83,7 +83,6 @@ function AdminAssetImage({
             className={`h-full w-full bg-white ${fit === 'cover' ? 'object-cover' : 'object-contain'} ${imgClassName}`}
             autoPlay
             muted
-            defaultMuted
             loop
             playsInline
             controls={user?.isAdmin === true}

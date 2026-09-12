@@ -276,38 +276,15 @@ function Gallery() {
 
           <div className="grid gap-6 md:grid-cols-2">
             <article className="p-6 ka-card">
-              <AdminAssetImage
-                assetKey="gallery.office.kannauj"
-                className="ka-frame aspect-[16/10] w-full bg-[linear-gradient(135deg,rgba(17,27,58,0.14),rgba(255,255,255,0.92),rgba(201,162,74,0.22))]"
-                imgClassName="p-2"
-                defaultAspect="16 / 10"
-                allowVideo
-              />
-              <h3 className="mt-4 text-lg font-semibold text-ink">{contactProfile.offices.kannauj.label}</h3>
-              <p className="mt-2 text-sm text-muted">{contactProfile.offices.kannauj.address}</p>
+              <h3 className="text-lg font-semibold text-ink">{contactProfile.offices.kannauj.label}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">{contactProfile.offices.kannauj.address}</p>
             </article>
 
             <article className="p-6 ka-card">
-              <AdminAssetImage
-                assetKey="gallery.office.mumbai"
-                className="ka-frame aspect-[16/10] w-full bg-[linear-gradient(135deg,rgba(201,162,74,0.20),rgba(255,255,255,0.94),rgba(17,27,58,0.12))]"
-                imgClassName="p-2"
-                defaultAspect="16 / 10"
-                allowVideo
-              />
-              <h3 className="mt-4 text-lg font-semibold text-ink">{contactProfile.offices.mumbai.label}</h3>
-              <p className="mt-2 text-sm text-muted">{contactProfile.offices.mumbai.address}</p>
+              <h3 className="text-lg font-semibold text-ink">{contactProfile.offices.mumbai.label}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted">{contactProfile.offices.mumbai.address}</p>
             </article>
           </div>
-
-          <AdminAssetMediaGrid
-            title="Office media"
-            prefix="gallery.office.extra."
-            description="Add unlimited office photos or videos: signboard, interiors, reception, storage, and dispatch."
-            eyebrow="More media"
-            allowVideo
-            className="mt-10"
-          />
         </div>
       </section>
 

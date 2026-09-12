@@ -35,7 +35,6 @@ const Heritage = lazy(() => import('./pages/collections/Heritage'))
 const PurposeCollection = lazy(() => import('./pages/collections/PurposeCollection'))
 const FeaturedCollection = lazy(() => import('./pages/collections/FeaturedCollection'))
 const Gallery = lazy(() => import('./pages/Gallery'))
-const Ceo = lazy(() => import('./pages/Ceo'))
 const Cart = lazy(() => import('./pages/Cart'))
 const Shipping = lazy(() => import('./pages/checkout/Shipping'))
 const Payment = lazy(() => import('./pages/checkout/Payment'))
@@ -615,7 +614,7 @@ function AppShell() {
         <Route path="/collections/signature" element={<Signature />} />
         <Route path="/collections/heritage" element={<Heritage />} />
         <Route path="/collections/:collectionSlug" element={<FeaturedCollection />} />
-        <Route path="/ceo" element={<Ceo />} />
+        <Route path="/ceo" element={<Navigate to="/" replace />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/account" element={<Account />} />
         <Route path="/oauth/callback" element={<OAuthCallback />} />

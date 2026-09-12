@@ -34,7 +34,6 @@ function AutoplayVideoPreview({ src, className = '' }) {
       className={className}
       autoPlay
       muted
-      defaultMuted
       loop
       playsInline
       controls
@@ -79,7 +78,7 @@ function AdminMedia() {
   const [zoomDrafts, setZoomDrafts] = useState({})
   const [positionDrafts, setPositionDrafts] = useState({})
   const imageOnlyKeys = useMemo(
-    () => new Set(['site.logo', 'site.favicon', WORDMARK_KEY, 'about.ceo.photo']),
+    () => new Set(['site.logo', 'site.favicon', WORDMARK_KEY]),
     []
   )
 

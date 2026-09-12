@@ -29,8 +29,6 @@ export const SITE_ASSET_KEYS = [
   { key: 'home.explore.heritage', label: 'Home: Explore (Heritage) Image' },
   { key: 'home.collection.modern_edit', label: 'Home: Collection (The Modern Edit) Image' },
   { key: 'home.credibility.photo', label: 'Home: Business Details Below Media' },
-  { key: 'about.ceo.photo', label: 'About: Founder/CEO Photo' },
-
   ...PURPOSE_TAGS.map((t) => ({
     key: `explore.purpose.${t.id}`,
     label: `Explore: Purpose (${t.label}) Image`,
@@ -42,9 +40,6 @@ export const SITE_ASSET_KEYS = [
 
   { key: 'collections.signature.hero', label: 'Signature Collection: Hero Image' },
   { key: 'collections.heritage.hero', label: 'Heritage Collection: Hero Image' },
-
-  { key: 'gallery.office.kannauj', label: 'Gallery: Kannauj Office Image' },
-  { key: 'gallery.office.mumbai', label: 'Gallery: Mumbai Office Image' },
 
   { key: 'gallery.factory.main', label: 'Gallery: Factory Main Image' },
 ]

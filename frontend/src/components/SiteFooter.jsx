@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { FiMail, FiPhone } from 'react-icons/fi'
+import { FiMail } from 'react-icons/fi'
 import LogoMark from './LogoMark'
 import BrandWordmark from './BrandWordmark'
 import { BUSINESS } from '../config/business'
@@ -16,7 +16,7 @@ const importantLinks = [
 const quickLinks = [
   { label: 'Home', to: '/' },
   { label: 'Shop', to: '/products' },
-  { label: 'Our Story', to: '/#our-story' },
+  { label: 'Gallery', to: '/gallery' },
 ]
 
 function SiteFooter() {
@@ -46,16 +46,6 @@ function SiteFooter() {
                 <FiMail size={18} />
                 {contactProfile.emails[0]}
               </a>
-              {contactProfile.phones.map((phone) => (
-                <a
-                  key={phone}
-                  href={`tel:${phone.replace(/\s+/g, '')}`}
-                  className="flex items-center gap-3 transition hover:text-ink"
-                >
-                  <FiPhone size={18} />
-                  {phone}
-                </a>
-              ))}
             </div>
           </div>
 

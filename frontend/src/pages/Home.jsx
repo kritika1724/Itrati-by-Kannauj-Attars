@@ -2,11 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  FiAward,
   FiImage,
   FiMail,
-  FiPhone,
-  FiUser,
 } from 'react-icons/fi'
 import AdminAssetImage from '../components/AdminAssetImage'
 import RecentlyViewedStrip from '../components/RecentlyViewedStrip'
@@ -20,21 +17,6 @@ import { fadeLeft, fadeUp, heroStagger, revealCard, staggerGrid, viewportOnce } 
 import { auth } from '../services/api'
 import { applySeo, resetSeo } from '../utils/seo'
 import { toAssetUrl } from '../utils/media'
-
-const heritagePillars = [
-  {
-    title: 'Generational perfumery',
-    copy: 'From Sundal Lal Laxmi Narayan Perfumes to Laxmi Narayan Trivedi and onward, the craft has moved through the family with care.',
-  },
-  {
-    title: 'Kannauj, the perfume city',
-    copy: 'Every blend stays tied to a city known for roses, kewra, mitti attar, and one of India’s oldest fragrance traditions.',
-  },
-  {
-    title: 'GI-tagged authenticity',
-    copy: 'The legacy is protected by Geographical Indication recognition, Reg. No. -157, reinforcing a genuine connection to place and method.',
-  },
-]
 
 const distillationNotes = [
   {
@@ -163,7 +145,6 @@ function Home() {
               className="object-cover object-center w-full h-full pointer-events-none select-none ka-hero-video"
               autoPlay
               muted
-              defaultMuted
               loop
               playsInline
               controls={false}
@@ -435,120 +416,8 @@ function Home() {
         </section>
 
 
-        <section id="our-story" className="px-4 py-16 sm:px-6 sm:py-20 md:py-24">
-          <div className="flex justify-center w-full mx-auto mb-5 max-w-7xl">
-            <Link to="/gallery" className="ka-btn-primary gap-2 px-5 py-2.5 text-xs sm:px-6 sm:py-3 sm:text-sm">
-              <FiImage size={16} />
-               Our Gallery
-            </Link>
-            
-          </div>
-          <div className="mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-            <motion.div
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              variants={fadeLeft}
-              className="ka-shine-card lg:sticky lg:top-28 h-fit rounded-[2rem] border border-white/70 bg-[linear-gradient(180deg,rgba(255,255,255,0.90),rgba(246,249,255,0.82))] p-6 shadow-[0_28px_90px_rgba(7,16,36,0.12)] backdrop-blur-md sm:rounded-[2.25rem] sm:p-8"
-            >
-              <p className="ka-kicker !text-[#6A7EA6]">Our Story</p>
-              <h2 className="mt-5 ka-h1 max-w-xl text-[clamp(2.7rem,6vw,5.5rem)] text-[#0F1E46]">
-                A generational perfume story from Kannauj.
-              </h2>
-              <p className="mt-6 max-w-lg text-sm leading-7 text-[#39527F] sm:text-lg sm:leading-8">
-                {BUSINESS.legacyIntro}
-              </p>
-              <div className="flex flex-wrap gap-3 mt-8">
-                <span className="rounded-full border border-[#D4DDEE] bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#0F1E46] shadow-sm">
-                  Family legacy
-                </span>
-                <span className="rounded-full border border-[#D4DDEE] bg-white/95 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#0F1E46] shadow-sm">
-                  Premium Indian attars
-                </span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              variants={staggerGrid(0.09, 0.04)}
-              className="space-y-6"
-            >
-              {heritagePillars.map((item, index) => (
-                <motion.article
-                  key={item.title}
-                  variants={revealCard}
-                  className="ka-shine-card rounded-[1.7rem] border border-white/70 bg-white/78 p-5 shadow-[0_24px_80px_rgba(28,19,13,0.08)] backdrop-blur-xl sm:rounded-[2rem] sm:p-7"
-                >
-                  <div className="flex items-center gap-4">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold/30 bg-gold/12 text-sm font-semibold text-[#0F1E46]">
-                      0{index + 1}
-                    </span>
-                    <h3 className="text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">{item.title}</h3>
-                  </div>
-                  <p className="mt-4 text-[13px] leading-7 text-[#445D89] sm:text-base">{item.copy}</p>
-                </motion.article>
-              ))}
-
-              <motion.div variants={revealCard} className="grid grid-cols-2 gap-3 sm:gap-4">
-                {BUSINESS.legacyTimeline.map((item) => (
-                  <div
-                    key={`${item.year}-${item.title}`}
-                    className="rounded-[1.3rem] border border-gold/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(247,240,229,0.92))] p-4 shadow-[0_20px_60px_rgba(11,20,48,0.06)] sm:rounded-[1.8rem] sm:p-6"
-                  >
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#6A7EA6] sm:text-[11px] sm:tracking-[0.28em]">{item.year}</p>
-                    <h3 className="mt-2 text-sm font-semibold leading-snug text-ink sm:mt-3 sm:text-lg">{item.title}</h3>
-                    <p className="mt-2 text-[11px] leading-5 text-[#445D89] sm:mt-3 sm:text-sm sm:leading-7">{item.copy}</p>
-                  </div>
-                ))}
-              </motion.div>
-            </motion.div>
-          </div>
-        </section>
-
         <section className="px-4 py-16 sm:px-6 sm:py-20 md:py-24">
-          <div className="mx-auto grid w-full max-w-7xl gap-8 lg:grid-cols-[0.9fr_1.1fr]">
-            <motion.div
-              initial="hidden"
-              whileInView="show"
-              viewport={viewportOnce}
-              variants={fadeLeft}
-              className="rounded-[1.9rem] border border-white/75 bg-white/82 p-5 shadow-[0_28px_90px_rgba(28,19,13,0.07)] backdrop-blur-xl sm:rounded-[2.2rem] sm:p-8"
-            >
-              <div className="flex items-center gap-3">
-                <FiUser className="text-ruby" size={22} />
-                <p className="ka-kicker">Founder</p>
-              </div>
-
-              <div className="mt-5 rounded-[1.6rem] border border-gold/18 bg-[linear-gradient(135deg,rgba(249,243,234,0.84),rgba(255,255,255,0.95))] p-3 sm:mt-6 sm:rounded-[2rem]">
-                <AdminAssetImage
-                  assetKey="about.ceo.photo"
-                  className="aspect-[4/5] w-full rounded-[1.5rem] border border-white/70 bg-white/90"
-                  imgClassName="p-2"
-                  defaultAspect="4 / 5"
-                  fit="contain"
-                />
-              </div>
-
-              <h3 className="mt-5 text-2xl font-semibold tracking-[-0.03em] text-ink sm:mt-6 sm:text-3xl">{BUSINESS.founder}</h3>
-              <p className="mt-2 text-sm font-semibold uppercase tracking-[0.22em] text-ruby">
-                Founder, {BUSINESS.firmName}
-              </p>
-              <p className="mt-4 text-[13px] leading-7 text-muted sm:text-sm sm:leading-8">
-                President, The Attars & Perfumers Association Kannauj — guiding the brand with craft authority, regional leadership, and active participation in the wider perfume community.
-              </p>
-
-              <div className="flex flex-wrap gap-3 mt-6">
-                <Link to="/ceo" className="px-6 py-3 ka-btn-outline">
-                  Know about CEO
-                </Link>
-                <Link to="/contact" className="px-6 py-3 ka-btn-primary">
-                  Request a consultation
-                </Link>
-              </div>
-            </motion.div>
-
+          <div className="mx-auto w-full max-w-4xl">
             <motion.div
               initial="hidden"
               whileInView="show"
@@ -556,32 +425,6 @@ function Home() {
               variants={staggerGrid(0.08, 0.04)}
               className="space-y-4 sm:space-y-6"
             >
-              <motion.div variants={revealCard} className="rounded-[1.9rem] border border-white/75 bg-[linear-gradient(135deg,rgba(255,252,246,0.94),rgba(246,236,220,0.84))] p-6 shadow-[0_28px_90px_rgba(28,19,13,0.07)] sm:rounded-[2.2rem] sm:p-8">
-                <div className="flex items-center gap-3">
-                  <FiAward className="text-ruby" size={22} />
-                  <p className="ka-kicker">Association</p>
-                </div>
-                <div className="grid gap-3 mt-6">
-                  {BUSINESS.associations.map((association) => (
-                    <div
-                      key={`${association.name}-${association.location}`}
-                      className="flex flex-wrap items-center justify-between gap-3 rounded-[1.4rem] border border-white/80 bg-white/76 px-5 py-4"
-                    >
-                      <div className="rounded-[1rem] border border-gold/25 bg-[linear-gradient(135deg,rgba(201,162,74,0.16),rgba(255,255,255,0.98))] px-4 py-3 shadow-[0_12px_32px_rgba(201,162,74,0.10)]">
-                        <p className="text-sm font-semibold uppercase leading-6 tracking-[0.12em] text-[#0F1E46]">
-                          {association.name}
-                        </p>
-                      </div>
-                      {association.location ? (
-                        <span className="rounded-full border border-gold/25 bg-gold/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-ruby">
-                          {association.location}
-                        </span>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-
               <motion.div variants={revealCard} className="rounded-[1.9rem] border border-[#d8c4a3]/30 bg-[linear-gradient(160deg,#20140F_0%,#130C08_100%)] p-6 text-white shadow-[0_34px_110px_rgba(15,10,7,0.42)] sm:rounded-[2.2rem] sm:p-8">
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>
@@ -596,12 +439,6 @@ function Home() {
                       <FiMail size={18} />
                       {contactProfile.emails[0]}
                     </a>
-                    {contactProfile.phones.map((phone) => (
-                      <a key={phone} href={`tel:${phone.replace(/\s+/g, '')}`} className="flex items-center gap-3 hover:text-white">
-                        <FiPhone size={18} />
-                        {phone}
-                      </a>
-                    ))}
                   </div>
                 </div>
               </motion.div>

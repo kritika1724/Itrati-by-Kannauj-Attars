@@ -175,7 +175,8 @@ export const api = {
       Object.entries(queryParams).filter(([, value]) => value !== undefined && value !== '')
     ).toString()
     return request(`/products${qs ? `?${qs}` : ''}`, {
-      cacheTtlMs: PUBLIC_CACHE_TTL_MS,
+      // A random assortment should be newly mixed whenever the catalogue is opened.
+      cacheTtlMs: queryParams.sort === 'random' ? 0 : PUBLIC_CACHE_TTL_MS,
       forceFresh,
     })
   },

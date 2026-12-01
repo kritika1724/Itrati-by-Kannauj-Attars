@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -16,7 +16,7 @@ import { useAutoplayVideo } from '../hooks/useAutoplayVideo'
 import { fadeLeft, fadeUp, heroStagger, revealCard, staggerGrid, viewportOnce } from '../lib/motion'
 import { auth } from '../services/api'
 import { applySeo, resetSeo } from '../utils/seo'
-import { toAssetUrl } from '../utils/media'
+import { getResponsiveImageProps, toAssetUrl } from '../utils/media'
 
 const distillationNotes = [
   {
@@ -83,18 +83,59 @@ function Home() {
   const [videoBusy, setVideoBusy] = useState(false)
   const [videoMessage, setVideoMessage] = useState('')
   const [deferredReady, setDeferredReady] = useState(false)
+  const [loadHeroVideo, setLoadHeroVideo] = useState(false)
   const isAdmin = user?.isAdmin === true
   const homeVideo = assets?.['home.top.video']
     ? toAssetUrl(assets['home.top.video'], import.meta.env.VITE_API_ASSET)
     : ''
+  const heroPosterProps = useMemo(
+    () =>
+      assets?.['home.hero.card']
+        ? getResponsiveImageProps(assets['home.hero.card'], {
+            assetBase: import.meta.env.VITE_API_ASSET,
+            widths: [640, 960, 1280, 1600],
+            sizes: '100vw',
+            width: 1280,
+            fit: 'limit',
+          })
+        : null,
+    [assets]
+  )
   const homeYoutubeEmbedUrl = buildAutoplayYoutubeEmbedUrl(homeYoutube.youtubeUrl)
-  const heroVideoRef = useAutoplayVideo(homeVideo)
+  const heroVideoRef = useAutoplayVideo(loadHeroVideo ? homeVideo : '')
 
   useEffect(() => {
     const onAuth = () => setUser(auth.getUser())
     window.addEventListener('authchange', onAuth)
     return () => window.removeEventListener('authchange', onAuth)
   }, [])
+
+  useEffect(() => {
+    if (!homeVideo || typeof window === 'undefined') return undefined
+
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+    const canPlayHeroVideo = () =>
+      window.matchMedia('(min-width: 768px)').matches && !connection?.saveData && !/2g/.test(connection?.effectiveType || '')
+
+    let timer
+    const scheduleVideo = () => {
+      window.clearTimeout(timer)
+      if (!canPlayHeroVideo()) {
+        setLoadHeroVideo(false)
+        return
+      }
+
+      // Paint the lightweight poster first; the 7 MB background video must not compete with LCP.
+      timer = window.setTimeout(() => setLoadHeroVideo(true), 1200)
+    }
+
+    scheduleVideo()
+    window.addEventListener('resize', scheduleVideo)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('resize', scheduleVideo)
+    }
+  }, [homeVideo])
 
   useEffect(() => {
     let timer = 0
@@ -138,11 +179,23 @@ function Home() {
     <div className="relative min-h-screen text-ink">
       <div aria-hidden="true" className="pointer-events-none sticky top-0 z-0 h-[100svh] overflow-hidden">
         <div className="absolute inset-0 origin-center">
-          {homeVideo ? (
+          {heroPosterProps?.src ? (
+            <img
+              {...heroPosterProps}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full object-cover"
+              decoding="async"
+              fetchPriority="high"
+            />
+          ) : (
+            <div className="h-full w-full bg-[radial-gradient(circle_at_28%_18%,rgba(232,208,176,0.26),transparent_30%),radial-gradient(circle_at_72%_26%,rgba(255,255,255,0.14),transparent_34%),linear-gradient(140deg,#1C140F_0%,#5A4430_36%,#C19A61_82%,#F6EFE5_100%)]" />
+          )}
+          {loadHeroVideo ? (
             <video
               ref={heroVideoRef}
               src={homeVideo}
-              className="object-cover object-center w-full h-full pointer-events-none select-none ka-hero-video"
+              className="absolute inset-0 h-full w-full pointer-events-none select-none object-cover object-center ka-hero-video"
               autoPlay
               muted
               loop
@@ -151,11 +204,9 @@ function Home() {
               disablePictureInPicture
               disableRemotePlayback
               tabIndex={-1}
-              preload="auto"
+              preload="metadata"
             />
-          ) : (
-            <div className="h-full w-full bg-[radial-gradient(circle_at_28%_18%,rgba(232,208,176,0.26),transparent_30%),radial-gradient(circle_at_72%_26%,rgba(255,255,255,0.14),transparent_34%),linear-gradient(140deg,#1C140F_0%,#5A4430_36%,#C19A61_82%,#F6EFE5_100%)]" />
-          )}
+          ) : null}
         </div>
 
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(7,16,36,0.42)_0%,rgba(9,20,45,0.38)_34%,rgba(10,22,48,0.56)_100%)]" />

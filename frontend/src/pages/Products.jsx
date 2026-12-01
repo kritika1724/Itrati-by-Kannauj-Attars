@@ -240,7 +240,7 @@ function Products() {
 
     const setOrDelete = (key, value) => {
       const normalized = Array.isArray(value) ? value.filter(Boolean).join(',') : String(value ?? '').trim()
-      if (key === 'sort' && (!normalized || normalized === 'latest')) {
+      if (key === 'sort' && (!normalized || normalized === 'random')) {
         nextParams.delete(key)
         return
       }
@@ -330,7 +330,7 @@ function Products() {
       page,
       limit: PAGE_SIZE,
       keyword,
-      sort: SORT_MAP[sort] || 'latest',
+      sort: SORT_MAP[sort] || 'random',
       category: selectedCategory,
       purpose: selectedOccasions.join(','),
       family: selectedFamilies.join(','),
@@ -598,7 +598,7 @@ function Products() {
               <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-1">
                 <select
                   value={sort}
-                  onChange={(event) => updateParams({ sort: SORT_MAP[event.target.value] || 'latest' })}
+                  onChange={(event) => updateParams({ sort: SORT_MAP[event.target.value] || 'random' })}
                   className="min-w-0 rounded-[1.2rem] border border-[rgba(25,33,60,0.08)] bg-white px-3 py-2.5 text-[13px] font-semibold text-[#19213C] outline-none sm:rounded-[1.4rem] sm:px-4 sm:py-3 sm:text-sm"
                   aria-label="Sort products"
                 >

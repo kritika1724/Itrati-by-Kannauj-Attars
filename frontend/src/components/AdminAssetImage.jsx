@@ -89,6 +89,12 @@ function AdminAssetImage({
             disablePictureInPicture
             disableRemotePlayback
             preload="auto"
+            onLoadedMetadata={(e) => {
+              const video = e.currentTarget
+              if (video?.videoWidth && video?.videoHeight) {
+                setAspect(video.videoWidth / video.videoHeight)
+              }
+            }}
           />
         ) : (
           <a href={src} target="_blank" rel="noreferrer" className="block h-full w-full">

@@ -9,7 +9,8 @@
     "start": "node server.js",
     "check:env": "node scripts/check-env.js",
     "create-admin": "node scripts/create-admin-user.js",
-    "seed-products": "node scripts/seed-products.js"
+    "seed-products": "node scripts/seed-products.js",
+    "add-essential-oils": "node scripts/add-essential-oils.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

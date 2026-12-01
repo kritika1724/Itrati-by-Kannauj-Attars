@@ -30,7 +30,7 @@ function GalleryMediaPreview({ media, alt }) {
     return (
       <video
         src={src}
-        className="object-contain w-full h-full p-2 bg-white"
+        className="block h-auto w-full"
         controls
         playsInline
         preload="metadata"
@@ -49,7 +49,7 @@ function GalleryMediaPreview({ media, alt }) {
       <img
         {...(imageProps || { src })}
         alt={alt}
-        className="object-contain w-full h-full p-3 bg-white"
+        className="block h-auto w-full"
         loading="lazy"
         decoding="async"
       />
@@ -302,8 +302,8 @@ function Gallery() {
             <div className="p-6 ka-card">
               <AdminAssetImage
                 assetKey="gallery.factory.main"
-                className="ka-frame aspect-[16/9] w-full bg-[radial-gradient(circle_at_top,rgba(201,162,74,0.26),rgba(255,255,255,0.94))]"
-                imgClassName="p-2"
+                className="w-full"
+                imgClassName="!bg-transparent !p-0"
                 defaultAspect="16 / 9"
                 allowVideo
               />
@@ -363,10 +363,8 @@ function Gallery() {
               {standaloneMedia.length > 0 ? (
                 <div className="grid gap-6 mt-6 md:grid-cols-3">
                   {standaloneMedia.map((p) => (
-                    <div key={p._id} className="p-4 border shadow-sm rounded-3xl border-slate-200/80 bg-clay/40">
-                      <div className="ka-frame ka-mediaBg aspect-[4/3] w-full">
-                        <GalleryMediaPreview media={p} alt={p.caption || 'Gallery media'} />
-                      </div>
+                    <div key={p._id} className="min-w-0">
+                      <GalleryMediaPreview media={p} alt={p.caption || 'Gallery media'} />
 
                       {isAdmin ? (
                         <div className="grid gap-3 mt-4">
@@ -545,13 +543,8 @@ function Gallery() {
                   {Array.isArray(section.photos) && section.photos.length > 0 ? (
                     <div className="grid gap-6 mt-6 md:grid-cols-3">
                       {section.photos.map((p) => (
-                        <div
-                          key={p._id}
-                          className="p-4 border shadow-sm rounded-3xl border-slate-200/80 bg-clay/40"
-                        >
-                          <div className="ka-frame ka-mediaBg aspect-[4/3] w-full">
-                            <GalleryMediaPreview media={p} alt={p.caption || section.title} />
-                          </div>
+                        <div key={p._id} className="min-w-0">
+                          <GalleryMediaPreview media={p} alt={p.caption || section.title} />
 
                           {isAdmin ? (
                             <div className="grid gap-3 mt-4">

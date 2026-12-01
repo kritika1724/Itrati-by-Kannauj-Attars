@@ -117,11 +117,11 @@ function AdminAssetMediaGrid({
       {keys.length > 0 ? (
         <div className={`mt-6 grid gap-6 ${gridClassName}`}>
           {keys.map((key) => (
-            <div key={key} className="relative rounded-3xl border border-slate-200/80 bg-white p-4 shadow-sm">
+            <div key={key} className="relative min-w-0">
               <AdminAssetImage
                 assetKey={key}
-                className="ka-frame ka-mediaBg w-full"
-                imgClassName="p-2"
+                className="w-full"
+                imgClassName="!bg-transparent !p-0"
                 defaultAspect={aspect}
                 fit={fit}
                 allowVideo={allowVideo}

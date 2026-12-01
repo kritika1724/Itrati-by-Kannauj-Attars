@@ -416,22 +416,24 @@ function ProductDetail() {
           </div>
 
           <div className="min-w-0 space-y-6">
-            <ReviewSection
-              product={product}
-              isAdmin={isAdmin}
-              reviewOpen={reviewOpen}
-              onToggleReview={() => setReviewOpen((value) => !value)}
-              reviewMessage={reviewMessage}
-              hasReviews={hasReviews}
-              selectedRating={selectedRating}
-              register={register}
-              errors={errors}
-              setValue={setValue}
-              handleSubmit={handleSubmit}
-              onSubmit={onSubmit}
-              onDeleteReview={handleDeleteReview}
-              reviewBusyId={reviewBusyId}
-            />
+            {hasReviews || !isAdmin ? (
+              <ReviewSection
+                product={product}
+                isAdmin={isAdmin}
+                reviewOpen={reviewOpen}
+                onToggleReview={() => setReviewOpen((value) => !value)}
+                reviewMessage={reviewMessage}
+                hasReviews={hasReviews}
+                selectedRating={selectedRating}
+                register={register}
+                errors={errors}
+                setValue={setValue}
+                handleSubmit={handleSubmit}
+                onSubmit={onSubmit}
+                onDeleteReview={handleDeleteReview}
+                reviewBusyId={reviewBusyId}
+              />
+            ) : null}
             <div className="min-w-0 space-y-6 xl:sticky xl:top-[calc(var(--ka-nav-height,88px)+1.5rem)] xl:self-start">
               {accordionItems.length ? <ProductAccordion items={accordionItems} defaultOpen={0} /> : null}
               <RelatedProducts products={relatedProducts} familyMap={familyMap} />

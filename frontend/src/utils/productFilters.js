@@ -1,6 +1,7 @@
 import { DIRECTION_TAGS, GENDER_TAGS, SEASON_TAGS } from '../config/taxonomy'
 
 export const SORT_MAP = {
+  random: 'random',
   latest: 'latest',
   popularity: 'popularity',
   price_asc: 'price_asc',
@@ -10,6 +11,7 @@ export const SORT_MAP = {
 }
 
 export const SORT_OPTIONS = [
+  { id: 'random', label: 'Random assortment' },
   { id: 'latest', label: 'Latest' },
   { id: 'price_asc', label: 'Price: Low to High' },
   { id: 'price_desc', label: 'Price: High to Low' },
@@ -51,10 +53,11 @@ export const COLLECTION_MAP = {
 }
 
 export const toUiSort = (value) => {
+  if (value === 'random') return 'random'
   if (value === 'price_asc') return 'price_asc'
   if (value === 'price_desc') return 'price_desc'
   if (['popularity', 'popular', 'rating_desc'].includes(value)) return 'popularity'
-  return 'latest'
+  return 'random'
 }
 
 export const buildChoiceList = (defaults = [], items = []) => {

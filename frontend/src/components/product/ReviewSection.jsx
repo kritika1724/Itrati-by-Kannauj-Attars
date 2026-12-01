@@ -18,20 +18,33 @@ function ReviewSection({
 }) {
   const reviews = Array.isArray(product?.reviews) ? product.reviews : []
   const showReviewForm = !isAdmin && reviewOpen
-  const showListHeader = hasReviews || isAdmin
+  const showListHeader = hasReviews
 
   return (
     <section className="min-w-0 overflow-hidden rounded-[1.5rem] border border-[rgba(25,33,60,0.08)] bg-white/90 p-5 shadow-[0_22px_60px_rgba(25,33,60,0.07)] sm:rounded-[2rem] sm:p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 max-w-2xl">
-          <p className="break-words text-xs font-semibold uppercase tracking-[0.28em] text-[#8D7667] sm:tracking-[0.32em]">Customer reviews</p>
-          <h2 className="mt-2 break-words text-2xl font-semibold text-[#19213C] [overflow-wrap:anywhere]">Verified voices only</h2>
-          <p className="mt-3 break-words text-sm leading-7 text-[#5F6475] [overflow-wrap:anywhere]">
-            To review {product?.name}, enter the Order ID for a delivered purchase that included this product.
-          </p>
-        </div>
+      {hasReviews ? (
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0 max-w-2xl">
+            <p className="break-words text-xs font-semibold uppercase tracking-[0.28em] text-[#8D7667] sm:tracking-[0.32em]">Customer reviews</p>
+            <h2 className="mt-2 break-words text-2xl font-semibold text-[#19213C] [overflow-wrap:anywhere]">Verified voices only</h2>
+            <p className="mt-3 break-words text-sm leading-7 text-[#5F6475] [overflow-wrap:anywhere]">
+              To review {product?.name}, enter the Order ID for a delivered purchase that included this product.
+            </p>
+          </div>
 
-        {!isAdmin ? (
+          {!isAdmin ? (
+            <button
+              type="button"
+              onClick={onToggleReview}
+              className="rounded-full border border-[rgba(25,33,60,0.1)] bg-white px-4 py-2 text-sm font-semibold text-[#19213C] transition hover:border-[rgba(200,169,106,0.34)]"
+            >
+              {reviewOpen ? 'Hide form' : 'Write a review'}
+            </button>
+          ) : null}
+        </div>
+      ) : !isAdmin ? (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm leading-7 text-[#5F6475]">Purchased this product? Share your experience with your delivered order ID.</p>
           <button
             type="button"
             onClick={onToggleReview}
@@ -39,8 +52,8 @@ function ReviewSection({
           >
             {reviewOpen ? 'Hide form' : 'Write a review'}
           </button>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {showReviewForm ? (
         <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-5 rounded-[1.6rem] border border-[rgba(25,33,60,0.08)] bg-[rgba(252,249,243,0.92)] p-4 sm:p-5">

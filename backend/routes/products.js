@@ -72,7 +72,7 @@ const normalizePacks = (value) =>
         })
         .filter((item) => item.label && item.price !== null)
     : []
-const validateProductPayload = ({ name, description, category, buyerType, price, images, packs, sample }) => {
+const validateProductPayload = ({ name, description, category, buyerType, price, packs, sample }) => {
   if (!name || !description || price === null) {
     return 'Name, description, and a valid price are required'
   }
@@ -81,9 +81,6 @@ const validateProductPayload = ({ name, description, category, buyerType, price,
   }
   if (!VALID_BUYER_TYPES.has(buyerType)) {
     return 'Buyer type is invalid'
-  }
-  if (!images.length) {
-    return 'At least one product image is required'
   }
   if (packs.length === 0) {
     return 'Add at least one valid pack with price'
@@ -283,6 +280,8 @@ const getProductsQueryParts = (query) => {
     keyword,
     buyer,
     bestSeller,
+    sortKey,
+    isRandomSort: sortKey === 'random',
     sortObj: SORT_MAP[sortKey] || SORT_MAP.latest,
     categoryValues,
     purposeValues,
@@ -378,7 +377,8 @@ router.get(
   '/',
   optionalProtect,
   asyncHandler(async (req, res) => {
-    const canUsePublicCache = req.user?.isAdmin !== true
+    const queryParts = getProductsQueryParts(req.query)
+    const canUsePublicCache = req.user?.isAdmin !== true && !queryParts.isRandomSort
     const cacheKey = canUsePublicCache ? `${PRODUCTS_LIST_CACHE_PREFIX}${req.originalUrl}` : ''
     if (cacheKey) {
       const cached = await getCache(cacheKey)
@@ -388,20 +388,41 @@ router.get(
       }
     }
 
-    const queryParts = getProductsQueryParts(req.query)
     const { page, limit } = queryParts
     const skip = (page - 1) * limit
     const filter = buildProductsFilter(queryParts)
+    const selectFields = req.user?.isAdmin === true ? ADMIN_PRODUCT_LIST_SELECT : PUBLIC_PRODUCT_LIST_SELECT
 
-    const [total, products] = await Promise.all([
-      Product.countDocuments(filter),
-      Product.find(filter)
-        .select(req.user?.isAdmin === true ? ADMIN_PRODUCT_LIST_SELECT : PUBLIC_PRODUCT_LIST_SELECT)
-        .sort(queryParts.sortObj)
-        .skip(skip)
-        .limit(limit)
-        .lean(),
-    ])
+    let total
+    let products
+    if (queryParts.isRandomSort) {
+      total = await Product.countDocuments(filter)
+      const sampleSize = Math.min(total, skip + limit)
+      const sampledIds = sampleSize
+        ? (
+            await Product.aggregate([
+              { $match: filter },
+              { $sample: { size: sampleSize } },
+              { $project: { _id: 1 } },
+            ])
+          )
+            .slice(skip, skip + limit)
+            .map((product) => product._id)
+        : []
+
+      if (!sampledIds.length) {
+        products = []
+      } else {
+        const sampledProducts = await Product.find({ _id: { $in: sampledIds } }).select(selectFields).lean()
+        const productsById = new Map(sampledProducts.map((product) => [String(product._id), product]))
+        products = sampledIds.map((id) => productsById.get(String(id))).filter(Boolean)
+      }
+    } else {
+      ;[total, products] = await Promise.all([
+        Product.countDocuments(filter),
+        Product.find(filter).select(selectFields).sort(queryParts.sortObj).skip(skip).limit(limit).lean(),
+      ])
+    }
 
     const payload = {
       products: products.map(withProductSlug),
